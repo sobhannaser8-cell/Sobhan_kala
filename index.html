@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دکمه تعاملی</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        .message-animation {
+            animation: fadeInScale 0.6s ease-out;
+        }
+        
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .button-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .button-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex items-center justify-center p-4">
+    <div class="relative w-full max-w-2xl mx-auto">
+        <!-- محتوای اصلی -->
+        <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 md:p-12 text-center shadow-2xl border border-white/20">
+            <!-- دکمه اصلی -->
+            <div id="buttonContainer" class="mb-8">
+                <button 
+                    id="mainButton"
+                    class="button-hover bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-2xl text-xl md:text-2xl shadow-lg transform transition-all duration-300"
+                    onclick="showMessage()"
+                >
+                    🎯 رو من بزن
+                </button>
+            </div>
+            
+            <!-- پیام مخفی -->
+            <div id="messageContainer" class="hidden">
+                <div class="message-animation bg-gradient-to-r from-green-400 to-blue-500 text-white p-6 rounded-2xl shadow-xl">
+                    <div class="text-2xl md:text-3xl font-bold mb-4">
+                        🎓 مامان من رو بفرست کلاس HTML
+                    </div>
+                    <div class="text-lg md:text-xl opacity-90">
+                        از طرف سید سبحان ناصر
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        
+        <!-- تزئینات پس‌زمینه -->
+        <div class="absolute -top-4 -right-4 w-24 h-24 bg-yellow-400/20 rounded-full blur-xl"></div>
+        <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-pink-400/20 rounded-full blur-xl"></div>
+    </div>
+
+    <script>
+        function showMessage() {
+            // مخفی کردن دکمه
+            document.getElementById('buttonContainer').style.display = 'none';
+            
+            // نمایش پیام
+            const messageContainer = document.getElementById('messageContainer');
+            messageContainer.classList.remove('hidden');
+            
+            // افکت صوتی (شبیه‌سازی با ویبریشن در موبایل)
+            if (navigator.vibrate) {
+                navigator.vibrate(200);
+            }
+        }
+        
+        function resetPage() {
+            // مخفی کردن پیام
+            document.getElementById('messageContainer').classList.add('hidden');
+            
+            // نمایش دوباره دکمه
+            document.getElementById('buttonContainer').style.display = 'block';
+        }
+        
+        // افکت کلیدهای صفحه‌کلید
+        document.addEventListener('keydown', function(event) {
+            if (event.code === 'Space' || event.code === 'Enter') {
+                const buttonContainer = document.getElementById('buttonContainer');
+                if (buttonContainer.style.display !== 'none') {
+                    showMessage();
+                }
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97ff50b1012cd2a2',t:'MTc1ODAxNDcxMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
